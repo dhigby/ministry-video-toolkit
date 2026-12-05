@@ -34,7 +34,7 @@ storyboard.json: {"title", "draft": N, "shots": [{"id", "key"?, "section", "beat
   - screen: the words that appear on screen: [{"label", "text"}]. The page draws them on the picture where the video
     puts them, chosen by label: "Title card: top line" / "Title card: title" / "Title card: names" / "Title card: date";
     "Heading", "Subtitle", "Line N", "Word N", "Logo" (the --logo image) in the upper-left name plate; "Card" (the
-    Thank you card); "Title" across the top (a row's or slider's title). Any other label is listed only.
+    Thank you card; the shot's "card": {"side": "right", "background": CSS} moves or recolours it); "Title" across the top (a row's or slider's title). Any other label is listed only.
     Photo captions and credits are drawn on their photo.
   - id: the picture's name: <pictures>/<id>.png (default pictures folder: local/storyboard beside the json).
   - key: what identifies the shot across drafts when its picture changes (default: id).
@@ -203,7 +203,7 @@ for s in sb["shots"]:
     screen = s.get("screen", [])
     sdiffs = line_diffs(prev_screen.get(key) if prev is not None else None, [x["text"] for x in screen])
     pics = [picture(p) for p in s.get("pictures", [])]
-    shots.append({"img": img, "key": key, "section": s["section"], "beat": s.get("beat", ""), "layout": s.get("layout", ""), "maxHeight": s.get("maxHeight"), "group": s.get("group"), "show": s.get("show"), "side": s.get("side"), "speaker": s.get("speaker"), "note": s.get("note", ""),
+    shots.append({"img": img, "key": key, "section": s["section"], "beat": s.get("beat", ""), "layout": s.get("layout", ""), "maxHeight": s.get("maxHeight"), "group": s.get("group"), "show": s.get("show"), "side": s.get("side"), "speaker": s.get("speaker"), "card": s.get("card"), "note": s.get("note", ""),
                   "lines": s["lines"], "en": s.get("en", []), "boxes": s.get("boxes", boxes.get(img, [])), "diffs": diffs,
                   "pictures": pics, "sketch": bool(s.get("sketch")), "screen": screen, "sdiffs": sdiffs,
                   "isNew": prev is not None and key not in prev})

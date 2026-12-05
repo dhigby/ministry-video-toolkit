@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>{{TITLE}} Storyboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Alegreya:wght@700&family=Poppins:wght@400;600&display=swap">
@@ -631,7 +632,10 @@ function drawOverlay(box = $("frame"), s = shots[cur], v = curView()) {
       else el((plate[0] === x && !plate.some((y) => y.label === "Heading") ? "p-title" : "p-bul") + " sh", x.text, p);
     }
   }
-  items.filter((x) => x.g === "card").forEach((x) => el("ty", x.text));
+  // a shot's "card" ({side: "right", background: CSS}) moves or recolours the Thank you card, as the beat will
+  items.filter((x) => x.g === "card").forEach((x) => { const d = el("ty", x.text), k = s.card || {};
+    if (k.side === "right") Object.assign(d.style, { left: "auto", right: X(92) });
+    if (k.background) d.style.background = k.background; });
   // a title across the top belongs to the layouts that have a title bar; the full-screen ones show none
   if (!(v.screen && /^(onebyone|corner|beforeafter)$/.test(effLayout(s)))) items.filter((x) => x.g === "above").forEach((x) => { const d = el("above sh", x.text); if (box.dataset.aboveTop) d.style.top = X(+box.dataset.aboveTop); });
   const lone = v.p || (v.screen && /^(cover|blur|onebyone|corner)$/.test(effLayout(s)) ? picsOf(s)[0] : null);
